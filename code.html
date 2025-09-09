@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartões de Estudo Interativos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .card {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flipped {
+            transform: rotateY(180deg);
+        }
+        .face {
+            backface-visibility: hidden;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            font-size: 1.25rem;
+            line-height: 1.5;
+        }
+        .back {
+            transform: rotateY(180deg);
+        }
+        .card-container {
+            perspective: 1000px;
+        }
+        .bg-gradient-to-r {
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-r from-blue-400 to-purple-500 min-h-screen flex flex-col items-center justify-center p-4">
+    <h1 class="text-3xl font-bold text-white mb-8">Cartões de Estudo Interativos</h1>
+    
+    <div class="card-container w-full max-w-md h-80 relative">
+        <div id="card" class="card w-full h-full">
+            <div class="face front bg-white text-gray-800">Clique em "Virar" para ver a resposta</div>
+            <div class="face back bg-yellow-100 text-gray-800 hidden"></div>
+        </div>
+    </div>
+    
+    <div class="mt-6 flex space-x-4 flex-wrap justify-center">
+        <button id="prevBtn" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded disabled:opacity-50 mb-2" disabled>Anterior</button>
+        <button id="flipBtn" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mb-2">Virar</button>
+        <button id="nextBtn" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded disabled:opacity-50 mb-2" disabled>Próximo</button>
+    </div>
+    
+    <div class="mt-8 flex flex-wrap justify-center">
+        <button id="addBtn" class="bg-green-500 hover:bg-green-700 text-white font-bold py-3 px-6 rounded mb-2">Adicionar Cartão</button>
+        <button id="deleteBtn" class="bg-red-500 hover:bg-red-700 text-white font-bold py-3 px-6 rounded ml-4 mb-2"><span class="hidden sm:inline">Deletar Atual</span><span class="sm:hidden">Deletar</span></button>
+        <button id="shuffleBtn" class="bg-purple-500 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded ml-4 mb-2">Embaralhar</button>
+    </div>
+    
+    <div class="mt-4 text-white text-center">
+        <p>Cartão <span id="currentCardNum">1</span> de <span id="totalCards"></span></p>
+    </div>
+    
+    <script>
+        let cards = [
+            { front: "O que é HTML?", back: "HyperText Markup Language, uma linguagem de marcação usada para estruturar páginas web e seu conteúdo." },
+            { front: "O que é CSS?", back: "Cascading Style Sheets, um estilo de folha usado para descrever a apresentação de um documento escrito em HTML." },
+            { front: "O que é JavaScript?", back: "Uma linguagem de programação de alto nível interpretada, usada para dar interatividade às páginas web." },
+            { front: "Qual é a diferença entre HTML e CSS?", back: "HTML é usado para estruturar o conteúdo, enquanto CSS é usado para estilizar e layout." },
+            { front: "O que é uma variável em programação?", back: "Um espaço de armazenamento nomeado que pode conter dados que podem ser alterados durante o programa." },
+            { front: "O que é um loop for?", back: "Uma estrutura de controle usada para repetir um bloco de código um número específico de vezes." },
+            { front: "O que é uma função em JavaScript?", back: "Um bloco de código reutilizável que realiza uma tarefa específica quando chamado." },
+            { front: "Como declarar uma variável em JavaScript?", back: "Usando var, let ou const, seguido do nome da variável e opcionalmente um valor inicial (ex: let x = 5;)." },
+            { front: "O que é Responsividade em Web Design?", back: "A capacidade de um site se adaptar a diferentes tamanhos de tela e dispositivos." },
+            { front: "O que é um algoritmo?", back: "Uma sequência de instruções finita e bem definida que resolve um problema ou executa uma tarefa." },
+            { front: "O que é un array em JavaScript?", back: "Um objeto que armazena vários valores em uma única variável, acessados por índices." },
+            { front: "Como adicionar um evento a um elemento HTML?", back: "Usando addEventListener, passando o tipo de evento (ex: 'click') e uma função callback." },
+            { front: "O que é Bootstrap?", back: "Um framework CSS front-end gratuito para desenvolvimento de sites responsivos e móveis." },
+            { front: "O que é DOM?", back: "Document Object Model, uma interface de programação para documentos HTML e XML." },
+            { front: "Como fazer um comentário em HTML?", back: "&lt;!-- Isto é um comentário --&gt;." }
+        ];
+        let currentIndex = 0;
+        let originalCards = [...cards]; // Para resetar após embaralhar
+        
+        const cardElement = document.getElementById('card');
+        const flipBtn = document.getElementById('flipBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const addBtn = document.getElementById('addBtn');
+        const deleteBtn = document.getElementById('deleteBtn');
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        const currentCardNum = document.getElementById('currentCardNum');
+        const totalCards = document.getElementById('totalCards');
+        
+        function updateCard() {
+            const frontFace = cardElement.querySelector('.front');
+            const backFace = cardElement.querySelector('.back');
+            frontFace.innerHTML = cards[currentIndex]?.front || "Nenhum cartão disponível";
+            backFace.innerHTML = cards[currentIndex]?.back || "";
+            cardElement.classList.remove('flipped');
+            
+            currentCardNum.textContent = currentIndex + 1;
+            totalCards.textContent = cards.length;
+            
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex >= cards.length - 1;
+            deleteBtn.disabled = cards.length === 0;
+        }
+        
+        flipBtn.addEventListener('click', () => {
+            cardElement.classList.toggle('flipped');
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < cards.length - 1) {
+                currentIndex++;
+                updateCard();
+            }
+        });
+        
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCard();
+            }
+        });
+        
+        addBtn.addEventListener('click', () => {
+            const front = prompt("Digite a pergunta do novo cartão:");
+            const back = prompt("Digite a resposta do novo cartão:");
+            if (front && back) {
+                cards.push({ front: front, back: back });
+                currentIndex = cards.length - 1;
+                updateCard();
+            }
+        });
+        
+        deleteBtn.addEventListener('click', () => {
+            if (cards.length > 0) {
+                cards.splice(currentIndex, 1);
+                if (currentIndex >= cards.length) currentIndex = Math.max(0, cards.length - 1);
+                updateCard();
+            }
+        });
+        
+        shuffleBtn.addEventListener('click', () => {
+            cards = [...originalCards]; // Reset para incluir novos se houver
+            for (let i = cards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cards[i], cards[j]] = [cards[j], cards[i]];
+            }
+            currentIndex = 0;
+            updateCard();
+        });
+        
+        updateCard();
+    </script>
+</body>
+</html>
+</content>
+</create_file>
