@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio - Adony Louissaint</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .skill-card {
+            transition: transform 0.3s ease;
+        }
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+        .custom-card {
+            border: 2px solid #e5e5e5;
+            border-radius: 10px;
+            padding: 20px;
+            transition: box-shadow 0.3s ease;
+        }
+        .custom-card:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Header / Hero Section -->
+    <header class="hero-section text-center py-20">
+        <h1 class="text-5xl font-bold mb-4">Adony Louissaint</h1>
+        <p class="text-xl mb-6">Designer / Desenvolvedor / Profissional Criativo</p>
+        <p class="text-lg max-w-2xl mx-auto">Bem-vindo ao meu portfólio! Aqui você encontra minhas experiências, habilidades e projetos.</p>
+    </header>
+
+    <!-- Sobre Mim Section -->
+    <section id="sobre-mim" class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8">Sobre Mim</h2>
+            <p class="text-lg leading-relaxed text-gray-700 text-center">
+                Olá! Sou Adony, apaixonado por Programação e deigner . Com experiência em  JavaScript,html, Photoshop adoro criar soluções inovadoras e ajudar pessoas a alcançarem seus objetivos. Em meu tempo livre, além de programar eu gosto de jogar bola e curtir com meus amigos . Sinta-se à vontade para entrar em contato comigo para discutir oportunidades ou projetos interessantes!
+            </p>
+        </div>
+    </section>
+
+    <!-- Habilidades Section -->
+    <section id="habilidades" class="py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8">Minhas Habilidades</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="skill-card bg-white p-6 rounded-lg shadow-lg text-center">
+                    <h3 class="text-xl font-semibold mb-4">Tecnológicas</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li>HTML/CSS/JavaScript</li>
+                        <li>Python / Node.js</li>
+                        <li>React / Vue.js</li>
+                        <li>Banco de Dados (SQL/NoSQL)</li>
+                    </ul>
+                </div>
+                <div class="skill-card bg-white p-6 rounded-lg shadow-lg text-center">
+                    <h3 class="text-xl font-semibold mb-4">Criativas</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li>UI/UX Design</li>
+                        <li>Photoshop / Figma</li>
+                        <li>Motion Graphics</li>
+                        <li>Branding</li>
+                    </ul>
+                </div>
+                <div class="skill-card bg-white p-6 rounded-lg shadow-lg text-center">
+                    <h3 class="text-xl font-semibold mb-4">Soft Skills</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li>Trabalho em Equipe</li>
+                        <li>Resolução de Problemas</li>
+                        <li>Liderança</li>
+                        <li>Comunicação Efetiva</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Card Personalizado Section -->
+    <section id="card-personalizado" class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8">Meu Card Personalizado</h2>
+            <div class="custom-card">
+                <h3 class="text-2xl font-semibold mb-4">Título do Card</h3>
+                <p class="text-gray-700 leading-relaxed">
+                    Este é um espaço onde você pode adicionar qualquer coisa que quiser! Por exemplo, fale sobre seus projetos favoritos, prêmios recebidos, colaborações passadas, ou até mesmo uma reflexão pessoal sobre sua carreira. Edite este texto no arquivo HTML para personalizar conforme necessário.
+                </p>
+                <p class="text-gray-500 mt-4 italic">Exemplo: "Recentemente, terminei um projeto incrível de e-commerce usando React e Node.js, onde implementei um sistema de pagamentos integrado e design responsivo que aumentou a conversão em 50%."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato Section -->
+    <section id="contato" class="py-16 bg-gray-800 text-white">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-8">Entre em Contato</h2>
+            <p class="text-lg mb-6">Vamos conversar sobre oportunidades! Sinta-se à vontade para me enviar uma mensagem.</p>
+            <div class="flex flex-col space-y-4 sm:flex-row sm:space-y-0 sm:space-x-8 justify-center">
+                <div class="text-lg">
+                    <span class="font-semibold">Email:</span> seuemail@example.com
+                </div>
+                <div class="text-lg">
+                    <span class="font-semibold">Telefone:</span> (11) 99999-9999
+                </div>
+                <div class="text-lg">
+                    <span class="font-semibold">LinkedIn:</span> <a href="#" class="text-blue-400 hover:underline">/sua-conta-linkedin</a>
+                </div>
+                <div class="text-lg">
+                    <span class="font-semibold">GitHub:</span> <a href="#" class="text-blue-400 hover:underline">@sua-conta-github</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white text-center py-6">
+        <p>&copy; 2023 Seu Nome. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
+</content>
+</create_file>
